@@ -9,6 +9,7 @@ Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScr
 - **Animated Space Background** — Custom starfield and moon backdrop (`app/components/space-background.tsx`)
 - **Projects Showcase** — Card grid linking to GitHub repositories with tech tags (`app/components/project-card.tsx`)
 - **Tech Stack** — Categorized Frontend, Backend, DevOps, and Tools overview (`app/components/tech-stack.tsx`)
+- **Contact Form** — Resend-backed `#contact` form with validation, honeypot spam filtering, and per-IP rate limiting (`app/components/contact-form.tsx`, `app/actions.ts`)
 - **Resume Viewer & Download** — Header dropdown with direct PDF download and a dedicated `/resume` online PDF viewer (`app/resume/page.tsx`)
 - **Analytics** — Integrated with `@vercel/analytics`
 
@@ -16,6 +17,7 @@ Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScr
 
 - **Framework:** [Next.js 16](https://nextjs.org) (App Router, Turbopack)
 - **UI & Styling:** [React 19](https://react.dev), [TypeScript 5](https://www.typescriptlang.org), [Tailwind CSS v4](https://tailwindcss.com), [Lucide Icons](https://lucide.dev), `next-themes`
+- **Email:** [Resend](https://resend.com) (`resend`)
 - **Fonts:** `Inter` via `next/font/google`
 - **Linting:** ESLint 9 (flat config with `eslint-config-next`)
 - **Deployment:** [Vercel](https://vercel.com)
@@ -24,9 +26,9 @@ Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScr
 
 ```text
 ├── app/
-│   ├── components/         # Page-specific components (ProjectCard, TechStack, SpaceBackground)
+│   ├── components/         # Page-specific components (ContactForm, ProjectCard, TechStack, SpaceBackground)
 │   ├── resume/             # /resume route with embedded PDF viewer
-│   ├── actions.ts          # Server Actions (resume interaction tracking)
+│   ├── actions.ts          # Server Actions (Resend contact form & resume interaction tracking)
 │   ├── globals.css         # Tailwind CSS v4 theme and base styles
 │   ├── layout.tsx          # Root layout, Inter font, ThemeProvider, Vercel Analytics
 │   └── page.tsx            # Home page
@@ -35,8 +37,9 @@ Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScr
 │   └── theme-provider.tsx  # next-themes wrapper
 ├── lib/
 │   └── utils.ts            # Tailwind class merging helper (cn)
-└── public/
-    └── resume.pdf          # Resume served for download and /resume viewer
+├── public/
+│   └── resume.pdf          # Resume served for download and /resume viewer
+└── .env.example            # Environment variable template
 ```
 
 ## Getting Started
@@ -45,6 +48,16 @@ Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScr
 
 - **Node.js** `>= 20.9`
 - **npm**
+
+### Environment Variables
+
+Copy `.env.example` to `.env.local` for local development, and replace the `RESEND_API_KEY` placeholder with a valid Resend API key (and configure the same variables in Vercel):
+
+| Variable | Required | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `RESEND_API_KEY` | Yes | — | Resend API key used by `submitContactForm` |
+| `RESEND_FROM_EMAIL` | No | `gcal.dev Contact <contact@gcal.dev>` | Verified sender address in Resend |
+| `CONTACT_TO_EMAIL` | No | `gcal@gcal.dev` | Destination inbox for contact form submissions |
 
 ### Local Development
 

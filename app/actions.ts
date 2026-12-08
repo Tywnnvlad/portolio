@@ -1,8 +1,43 @@
 "use server";
 
+import { headers } from "next/headers";
 import { Resend } from "resend";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+
+// Best-effort in-memory per-IP sliding window (resets on serverless cold starts)
+const submissionTimestamps = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+	const now = Date.now();
+	const cutoff = now - RATE_LIMIT_WINDOW_MS;
+
+	// Prune stale entries periodically to bound map size
+	if (submissionTimestamps.size > 500) {
+		for (const [key, timestamps] of submissionTimestamps) {
+			const recent = timestamps.filter((t) => t > cutoff);
+			if (recent.length === 0) {
+				submissionTimestamps.delete(key);
+			} else {
+				submissionTimestamps.set(key, recent);
+			}
+		}
+	}
+
+	const recent = (submissionTimestamps.get(ip) ?? []).filter(
+		(t) => t > cutoff
+	);
+	if (recent.length >= RATE_LIMIT_MAX) {
+		submissionTimestamps.set(ip, recent);
+		return true;
+	}
+
+	recent.push(now);
+	submissionTimestamps.set(ip, recent);
+	return false;
+}
 
 export type ContactFormResult = {
 	ok: boolean;
@@ -21,6 +56,22 @@ export async function submitContactForm(
 		};
 	}
 
+	const toAddress = process.env.CONTACT_TO_EMAIL || "gcal@gcal.dev";
+
+	const headerList = await headers();
+	const forwardedFor = headerList.get("x-forwarded-for");
+	const clientIp =
+		forwardedFor?.split(",")[0]?.trim() ||
+		headerList.get("x-real-ip") ||
+		"unknown";
+
+	if (isRateLimited(clientIp)) {
+		return {
+			ok: false,
+			message: `Too many messages sent recently. Please wait a bit or email ${toAddress} directly.`,
+		};
+	}
+
 	const name = String(formData.get("name") ?? "").trim();
 	const email = String(formData.get("email") ?? "").trim();
 	const message = String(formData.get("message") ?? "").trim();
@@ -32,7 +83,7 @@ export async function submitContactForm(
 		};
 	}
 
-	if (!EMAIL_REGEX.test(email)) {
+	if (email.length > 254 || !EMAIL_REGEX.test(email)) {
 		return {
 			ok: false,
 			message: "Please enter a valid email address.",
@@ -42,7 +93,8 @@ export async function submitContactForm(
 	if (name.length > 100 || message.length > 5000) {
 		return {
 			ok: false,
-			message: "Message or name is too long. Please shorten it and try again.",
+			message:
+				"Message or name is too long. Please shorten it and try again.",
 		};
 	}
 
@@ -51,30 +103,36 @@ export async function submitContactForm(
 		console.error("RESEND_API_KEY is not configured.");
 		return {
 			ok: false,
-			message:
-				"Email service is not configured yet. Please reach out directly at gcal@gcal.dev.",
+			message: `Email service is not configured yet. Please reach out directly at ${toAddress}.`,
 		};
 	}
 
 	const resend = new Resend(apiKey);
 	const fromAddress =
 		process.env.RESEND_FROM_EMAIL || "gcal.dev Contact <contact@gcal.dev>";
-	const toAddress = process.env.CONTACT_TO_EMAIL || "gcal@gcal.dev";
+	const safeSubjectName = name.replace(/[\r\n]+/g, " ");
 
-	const { error } = await resend.emails.send({
-		from: fromAddress,
-		to: [toAddress],
-		replyTo: email,
-		subject: `Portfolio contact from ${name}`,
-		text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-	});
+	try {
+		const { error } = await resend.emails.send({
+			from: fromAddress,
+			to: [toAddress],
+			replyTo: email,
+			subject: `Portfolio contact from ${safeSubjectName}`,
+			text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+		});
 
-	if (error) {
-		console.error("Failed to send contact email via Resend:", error);
+		if (error) {
+			console.error("Failed to send contact email via Resend:", error);
+			return {
+				ok: false,
+				message: `Failed to send message. Please try again or email ${toAddress} directly.`,
+			};
+		}
+	} catch (err) {
+		console.error("Unexpected error sending contact email via Resend:", err);
 		return {
 			ok: false,
-			message:
-				"Failed to send message. Please try again or email gcal@gcal.dev directly.",
+			message: `Failed to send message. Please try again or email ${toAddress} directly.`,
 		};
 	}
 

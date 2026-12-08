@@ -134,7 +134,8 @@ export default function Page() {
 							<div className="flex space-x-4">
 								<Link
 									href="https://github.com/Tywnnvlad"
-									target="_blank">
+									target="_blank"
+									rel="noopener noreferrer">
 									<Button
 										variant="outline"
 										size="icon"
@@ -145,7 +146,8 @@ export default function Page() {
 								</Link>
 								<Link
 									href="https://www.linkedin.com/in/gcaldev/"
-									target="_blank">
+									target="_blank"
+									rel="noopener noreferrer">
 									<Button
 										variant="outline"
 										size="icon"
