@@ -45,6 +45,7 @@ export default function ProjectCard({
 				<Link
 					href={link}
 					target="_blank"
+					rel="noopener noreferrer"
 					className="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white hover:underline">
 					<Github className="h-4 w-4" />
 					View on GitHub

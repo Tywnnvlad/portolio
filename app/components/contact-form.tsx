@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useRef, useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { submitContactForm, type ContactFormResult } from "../actions";
 
 export default function ContactForm() {
@@ -12,7 +12,10 @@ export default function ContactForm() {
 	const [status, setStatus] = useState<ContactFormResult | null>(null);
 	const formRef = useRef<HTMLFormElement>(null);
 
-	async function handleSubmit(formData: FormData) {
+	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		const formData = new FormData(event.currentTarget);
+
 		setPending(true);
 		setStatus(null);
 		try {
@@ -34,7 +37,7 @@ export default function ContactForm() {
 
 	return (
 		<Card className="p-6 bg-black/50 border-gray-800 text-white backdrop-blur-sm">
-			<form ref={formRef} action={handleSubmit} className="space-y-4">
+			<form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
 				{/* Honeypot field for spam bots */}
 				<input
 					type="text"
@@ -71,6 +74,7 @@ export default function ContactForm() {
 						type="email"
 						placeholder="you@example.com"
 						required
+						maxLength={254}
 						className="bg-black/30 border-gray-700 text-white placeholder:text-gray-500"
 					/>
 				</div>
@@ -98,7 +102,7 @@ export default function ContactForm() {
 				</Button>
 				{status && (
 					<p
-						role="status"
+						role={status.ok ? "status" : "alert"}
 						className={`text-sm text-center mt-4 ${
 							status.ok ? "text-emerald-400" : "text-red-400"
 						}`}>
