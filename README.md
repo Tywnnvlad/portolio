@@ -51,7 +51,7 @@ Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScr
 
 ### Environment Variables
 
-Copy `.env.example` to `.env.local` for local development (and configure the same variables in Vercel):
+Copy `.env.example` to `.env.local` for local development, and replace the `RESEND_API_KEY` placeholder with a valid Resend API key (and configure the same variables in Vercel):
 
 | Variable | Required | Default | Description |
 | :--- | :--- | :--- | :--- |
