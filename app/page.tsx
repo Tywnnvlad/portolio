@@ -113,7 +113,7 @@ export default function Page() {
 			<main className="flex-1 flex flex-col relative z-10">
 				<section
 					id="about"
-					className="pt-50 md:pt-30 lg:pt-40 flex items-center justify-center p-">
+					className="pt-50 md:pt-30 lg:pt-40 flex items-center justify-center">
 					<div className="container mx-auto px-4 md:px-6">
 						<div className="flex flex-col items-center justify-center space-y-6 text-center">
 							<div className="space-y-3 max-w-3xl">
@@ -144,7 +144,7 @@ export default function Page() {
 									</Button>
 								</Link>
 								<Link
-									href="https://www.linkedin.com/in/gcaldev//"
+									href="https://www.linkedin.com/in/gcaldev/"
 									target="_blank">
 									<Button
 										variant="outline"
@@ -167,7 +167,7 @@ export default function Page() {
 										<span className="sr-only">Twitter</span>
 									</Button>
 								</Link> */}
-								<Link href="mailto:hello@gred_cal@yahoo.com">
+								<Link href="mailto:gregory.cal@proton.me">
 									<Button
 										variant="outline"
 										size="icon"
