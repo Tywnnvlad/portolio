@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# gcal.dev — Developer Portfolio
+
+Personal full-stack developer portfolio built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4.
+
+**Live Site:** [gcal.dev](https://gcal.dev)
+
+## Features
+
+- **Animated Space Background** — Custom starfield and moon backdrop (`app/components/space-background.tsx`)
+- **Projects Showcase** — Card grid linking to GitHub repositories with tech tags (`app/components/project-card.tsx`)
+- **Tech Stack** — Categorized Frontend, Backend, DevOps, and Tools overview (`app/components/tech-stack.tsx`)
+- **Resume Viewer & Download** — Header dropdown with direct PDF download and a dedicated `/resume` online PDF viewer (`app/resume/page.tsx`)
+- **Analytics** — Integrated with `@vercel/analytics`
+
+## Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org) (App Router, Turbopack)
+- **UI & Styling:** [React 19](https://react.dev), [TypeScript 5](https://www.typescriptlang.org), [Tailwind CSS v4](https://tailwindcss.com), [Lucide Icons](https://lucide.dev), `next-themes`
+- **Fonts:** `Inter` via `next/font/google`
+- **Linting:** ESLint 9 (flat config with `eslint-config-next`)
+- **Deployment:** [Vercel](https://vercel.com)
+
+## Project Structure
+
+```text
+├── app/
+│   ├── components/         # Page-specific components (ProjectCard, TechStack, SpaceBackground)
+│   ├── resume/             # /resume route with embedded PDF viewer
+│   ├── actions.ts          # Server Actions (resume interaction tracking)
+│   ├── globals.css         # Tailwind CSS v4 theme and base styles
+│   ├── layout.tsx          # Root layout, Inter font, ThemeProvider, Vercel Analytics
+│   └── page.tsx            # Home page
+├── components/
+│   ├── ui/                 # Reusable UI primitives (Button, Card, Input, Textarea)
+│   └── theme-provider.tsx  # next-themes wrapper
+├── lib/
+│   └── utils.ts            # Tailwind class merging helper (cn)
+└── public/
+    └── resume.pdf          # Resume served for download and /resume viewer
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- **Node.js** `>= 20.9`
+- **npm**
+
+### Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Next.js development server (Turbopack) |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint across the repository |
 
-## Learn More
+## Updating the Resume
 
-To learn more about Next.js, take a look at the following resources:
+Replace `public/resume.pdf` with the updated PDF file. Both the **Download PDF** action in the header and the `/resume` online viewer serve this file automatically.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Website:** [gcal.dev](https://gcal.dev)
+- **GitHub:** [github.com/Tywnnvlad](https://github.com/Tywnnvlad)
+- **LinkedIn:** [linkedin.com/in/gcaldev](https://www.linkedin.com/in/gcaldev/)
+- **Email:** [gcal@gcal.dev](mailto:gcal@gcal.dev)

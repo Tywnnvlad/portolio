@@ -167,7 +167,7 @@ export default function Page() {
 										<span className="sr-only">Twitter</span>
 									</Button>
 								</Link> */}
-								<Link href="mailto:gregory.cal@proton.me">
+								<Link href="mailto:gcal@gcal.dev">
 									<Button
 										variant="outline"
 										size="icon"
