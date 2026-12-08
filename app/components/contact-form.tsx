@@ -4,20 +4,29 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useState } from "react";
-import { submitContactForm } from "../actions";
+import { useRef, useState } from "react";
+import { submitContactForm, type ContactFormResult } from "../actions";
 
 export default function ContactForm() {
 	const [pending, setPending] = useState(false);
-	const [message, setMessage] = useState("");
+	const [status, setStatus] = useState<ContactFormResult | null>(null);
+	const formRef = useRef<HTMLFormElement>(null);
 
 	async function handleSubmit(formData: FormData) {
 		setPending(true);
+		setStatus(null);
 		try {
 			const response = await submitContactForm(formData);
-			setMessage(response.message);
-		} catch (error) {
-			setMessage("Something went wrong. Please try again." + error);
+			setStatus(response);
+			if (response.ok) {
+				formRef.current?.reset();
+			}
+		} catch {
+			setStatus({
+				ok: false,
+				message:
+					"Something went wrong. Please try again or email gcal@gcal.dev directly.",
+			});
 		} finally {
 			setPending(false);
 		}
@@ -25,7 +34,16 @@ export default function ContactForm() {
 
 	return (
 		<Card className="p-6 bg-black/50 border-gray-800 text-white backdrop-blur-sm">
-			<form action={handleSubmit} className="space-y-4">
+			<form ref={formRef} action={handleSubmit} className="space-y-4">
+				{/* Honeypot field for spam bots */}
+				<input
+					type="text"
+					name="website"
+					tabIndex={-1}
+					autoComplete="off"
+					aria-hidden="true"
+					className="hidden"
+				/>
 				<div>
 					<label
 						htmlFor="name"
@@ -35,8 +53,10 @@ export default function ContactForm() {
 					<Input
 						id="name"
 						name="name"
+						placeholder="Your name"
 						required
-						className="bg-black/30 border-gray-700 text-white"
+						maxLength={100}
+						className="bg-black/30 border-gray-700 text-white placeholder:text-gray-500"
 					/>
 				</div>
 				<div>
@@ -49,8 +69,9 @@ export default function ContactForm() {
 						id="email"
 						name="email"
 						type="email"
+						placeholder="you@example.com"
 						required
-						className="bg-black/30 border-gray-700 text-white"
+						className="bg-black/30 border-gray-700 text-white placeholder:text-gray-500"
 					/>
 				</div>
 				<div>
@@ -62,19 +83,26 @@ export default function ContactForm() {
 					<Textarea
 						id="message"
 						name="message"
+						placeholder="Tell me about your project or just say hi..."
+						rows={5}
 						required
-						className="bg-black/30 border-gray-700 text-white"
+						maxLength={5000}
+						className="bg-black/30 border-gray-700 text-white placeholder:text-gray-500"
 					/>
 				</div>
 				<Button
 					type="submit"
-					className="w-full bg-primary hover:bg-primary/90"
+					className="w-full bg-white text-gray-900 hover:bg-blue-500 hover:text-white transition-colors"
 					disabled={pending}>
 					{pending ? "Sending..." : "Send Message"}
 				</Button>
-				{message && (
-					<p className="text-sm text-center mt-4 text-gray-300">
-						{message}
+				{status && (
+					<p
+						role="status"
+						className={`text-sm text-center mt-4 ${
+							status.ok ? "text-emerald-400" : "text-red-400"
+						}`}>
+						{status.message}
 					</p>
 				)}
 			</form>

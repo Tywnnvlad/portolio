@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react"; // Import hooks
-// import ContactForm from "./components/contact-form"; // Removed unused import
+import ContactForm from "./components/contact-form";
 import ProjectCard from "./components/project-card";
 import SpaceBackground from "./components/space-background";
 import TechStack from "./components/tech-stack";
@@ -113,7 +113,7 @@ export default function Page() {
 			<main className="flex-1 flex flex-col relative z-10">
 				<section
 					id="about"
-					className="pt-50 md:pt-30 lg:pt-40 flex items-center justify-center">
+					className="scroll-mt-16 pt-50 md:pt-30 lg:pt-40 flex items-center justify-center">
 					<div className="container mx-auto px-4 md:px-6">
 						<div className="flex flex-col items-center justify-center space-y-6 text-center">
 							<div className="space-y-3 max-w-3xl">
@@ -181,7 +181,7 @@ export default function Page() {
 					</div>
 				</section>
 
-				<section id="projects" className="py-12 md:py-24 lg:py-32">
+				<section id="projects" className="scroll-mt-16 py-12 md:py-24 lg:py-32">
 					<div className="container mx-auto px-4 md:px-6">
 						<h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center text-white">
 							Projects
@@ -242,16 +242,25 @@ export default function Page() {
 					</div>
 				</section>
 
-				{/* <section id="contact" className="py-12 md:py-24 lg:py-32">
+				<section id="contact" className="scroll-mt-16 py-12 md:py-24 lg:py-32">
 					<div className="container mx-auto px-4 md:px-6">
 						<div className="mx-auto max-w-2xl">
-							<h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-12 text-center text-white">
+							<h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-4 text-center text-white">
 								Get in Touch
 							</h2>
+							<p className="text-center text-gray-300 mb-8">
+								Send a message below or email me directly at{" "}
+								<a
+									href="mailto:gcal@gcal.dev"
+									className="text-white underline underline-offset-4 hover:text-blue-400">
+									gcal@gcal.dev
+								</a>
+								.
+							</p>
 							<ContactForm />
 						</div>
 					</div>
-				</section> */}
+				</section>
 			</main>
 
 			<footer className="border-t border-gray-800 relative z-10">
